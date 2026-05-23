@@ -1,0 +1,21 @@
+export default () => ({
+  db: {
+    type: process.env.DB_TYPE || 'mysql',
+    host: process.env.DB_HOST || '127.0.0.1',
+    port: parseInt(process.env.DB_PORT || '3306', 10),
+    username: process.env.DB_USERNAME || 'root',
+    password: process.env.DB_PASSWORD || 'root',
+    database: process.env.DB_DATABASE || 'booking',
+    synchronize: process.env.DB_SYNCHRONIZE === 'true',
+  },
+  jwt: {
+    access: {
+      secret: process.env.JWT_ACCESS_SECRET || '',
+      expired: process.env.JWT_ACCESS_EXPIRED || '1h',
+    },
+    refresh: {
+      secret: process.env.JWT_REFRESH_SECRET || '',
+      expired: process.env.JWT_REFRESH_EXPIRED || '7d',
+    },
+  },
+});
